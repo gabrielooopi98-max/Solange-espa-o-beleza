@@ -1,0 +1,8 @@
+.barra-celular { display: none; }
+@media (max-width: 1023px) {
+  .barra-celular { position: fixed; z-index: 30; inset: auto 0 0; display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; padding: 9px var(--margem) calc(9px + env(safe-area-inset-bottom)); border-top: 1px solid var(--filete); background: #fff; color: var(--vermelho); transform: translateY(101%); visibility: hidden; transition: transform 0.25s var(--suave), visibility 0.25s; }
+  .barra-celular--visivel { transform: none; visibility: visible; }
+  .barra-celular .botao { --alto: 52px; }
+  .barra-celular .botao--cheio { gap: 8px; }
+  .barra-celular .botao--linha { padding-inline: 8px; }
+}

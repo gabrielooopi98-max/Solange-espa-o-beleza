@@ -1,0 +1,15 @@
+/* Cores do logo (vermelho, pele e dourado). O vermelho do banner vale para o site inteiro; o escuro é só para foco e para o mouse em cima. */
+:root {
+  --vermelho: #c4102f;
+  --vermelho-escuro: #960c24;
+  --rosa: #fbdde2;
+  --rosa-claro: #fff3f5;
+  --rosa-esmalte: #ee8ea0;
+  --dourado: #dba13c;
+  --tinta: #2b1418;
+  --tinta-suave: #5f4c50;
+  --apagado: #96717a;
+  --filete: #c4102f38;
+  --fonte-titulo: 'Gloock', Georgia, serif;
+  --fonte-texto: 'DM Sans', 'Segoe UI', sans-serif;
+}

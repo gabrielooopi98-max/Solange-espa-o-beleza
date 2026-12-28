@@ -1,0 +1,51 @@
+/* Fileira de olhares: cinco fotos de ponta a ponta, com os olhos na mesma linha (o recorte das fotos já vem alinhado).
+   --recuo põe o texto na mesma margem do resto do site; cqw é a largura da seção sem a barra de rolagem. */
+.sobrancelha { container-type: inline-size; overflow: clip; padding-bottom: clamp(56px, 6vw, 96px); background: var(--vermelho); color: #fff; }
+.sobrancelha__quadro { --recuo: max(var(--margem), (100cqw - 1360px) / 2 + var(--margem)); display: grid; grid-template-columns: minmax(0, 1fr); }
+.sobrancelha .titulo { color: #fff; line-height: 1.04; }
+.sobrancelha__chamada { display: grid; align-content: start; gap: 14px; padding: 56px var(--margem) 30px; }
+.sobrancelha__chamada p { font-size: 18px; text-wrap: balance; }
+.sobrancelha__salao { width: 100%; height: auto; margin-bottom: 3px; aspect-ratio: 8 / 5; object-fit: cover; object-position: 50% 45%; }
+
+.sobrancelha__olhares { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 3px; }
+.sobrancelha__olhares button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; column-gap: 8px; width: 100%; height: 100%; text-align: left; }
+.sobrancelha__olhares picture { grid-column: 1 / -1; overflow: hidden; background: var(--vermelho-escuro); }
+.sobrancelha__olhares img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; }
+.sobrancelha__nome { margin-top: 13px; padding-left: 16px; font-family: var(--fonte-titulo); font-size: clamp(25px, 7.2vw, 32px); font-weight: 600; line-height: 1; letter-spacing: -0.006em; text-wrap: balance; }
+.sobrancelha__jeito { grid-column: 1 / -1; margin-top: 5px; padding-inline: 16px 8px; color: var(--rosa); font-size: 15px; line-height: 1.35; text-wrap: balance; }
+.sobrancelha__olhares svg { grid-area: 2 / 2; margin: 16px 14px 0 0; color: var(--rosa); }
+.sobrancelha__olhares button:focus-visible { outline-color: #fff; outline-offset: -3px; }
+
+.sobrancelha__acoes { display: flex; flex-wrap: wrap; order: 1; gap: 12px; margin-top: 32px; padding-inline: var(--margem); }
+
+@media (max-width: 599px) {
+  .sobrancelha__acoes .botao { width: 100%; }
+  .sobrancelha__olhares li:first-child { grid-column: 1 / -1; }
+  .sobrancelha__olhares li:first-child img { aspect-ratio: 8 / 5; }
+  .sobrancelha__olhares li:is(:first-child, :nth-child(even)) :is(.sobrancelha__nome, .sobrancelha__jeito) { padding-left: var(--margem); }
+}
+/* Do tablet para cima: tudo no mesmo quadro de cinco colunas. A foto do salão ocupa as duas últimas e encosta na fileira. */
+@media (min-width: 600px) {
+  .sobrancelha__quadro { grid-template: 1fr auto auto 1fr auto / repeat(5, minmax(0, 1fr)); column-gap: 3px; }
+  .sobrancelha__chamada { grid-area: 2 / 1 / 3 / 4; gap: 18px; padding: 48px 24px 0 var(--recuo); }
+  .sobrancelha__acoes { grid-area: 3 / 1 / 4 / 4; order: 0; margin-top: 30px; padding: 0 24px 48px var(--recuo); }
+  .sobrancelha__salao { grid-area: 1 / 4 / 5 / 6; width: 100%; height: calc(100% - 3px); min-height: 32cqw; margin: 0; aspect-ratio: auto; object-position: 45% 50%; }
+  .sobrancelha__olhares { grid-column: 1 / -1; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .sobrancelha__olhares img { aspect-ratio: 9 / 10; object-position: 50% 50%; }
+  .sobrancelha__nome { font-size: clamp(20px, 1.9vw, 34px); }
+}
+@media (min-width: 600px) and (max-width: 1099px) {
+  .sobrancelha__nome, .sobrancelha__jeito { padding-left: 12px; }
+  .sobrancelha__olhares svg { display: none; }
+}
+@media (min-width: 1100px) {
+  .sobrancelha__nome { margin-top: 18px; padding-left: 20px; }
+  .sobrancelha__jeito { padding-left: 20px; font-size: 16px; }
+  .sobrancelha__olhares svg { margin: 20px 18px 0 0; }
+}
+/* Com o mouse num olhar, os outros recuam. */
+@media (hover: hover) {
+  .sobrancelha__olhares img { transition: opacity 0.3s; }
+  .sobrancelha__olhares:has(button:hover) button:not(:hover) img { opacity: 0.55; }
+  .sobrancelha__olhares button:hover .sobrancelha__nome { text-decoration: underline 1.5px; text-underline-offset: 5px; }
+}

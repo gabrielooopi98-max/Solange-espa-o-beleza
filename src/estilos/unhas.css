@@ -1,0 +1,51 @@
+.unhas { overflow: clip; background: var(--rosa); }
+.unhas .titulo { line-height: 1.08; } /* folga para o rabo do "Q" não encostar no acento do "é" */
+.unhas__escolher { position: relative; padding-block: clamp(56px, 7vw, 112px); }
+.unhas__quadro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.unhas__chamada { display: grid; gap: 14px; margin-bottom: 6px; }
+.unhas__chamada p { font-size: 18px; }
+
+/* Fotos empilhadas: a nova aparece por cima e a antiga só some depois de coberta. */
+.unhas__fotos { display: grid; overflow: hidden; aspect-ratio: 1; border-radius: var(--raio); background: var(--rosa-claro); }
+.unhas__fotos img { grid-area: 1 / 1; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 100%; opacity: 0; visibility: hidden; transition: opacity 0s 0.45s, visibility 0s 0.45s; }
+.unhas__fotos .visivel { z-index: 1; opacity: 1; visibility: visible; transition: opacity 0.4s; }
+
+.unhas__escolha { display: grid; align-content: center; gap: 18px; }
+.unhas__closes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 3vw, 12px); }
+.unhas__closes label { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; color: var(--tinta); font-size: clamp(14px, 3.9vw, 16px); font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer; }
+.unhas__closes img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 9px; object-fit: cover; object-position: 50% 30%; box-shadow: 0 0 0 0 var(--rosa), 0 0 0 0 var(--vermelho); transition: box-shadow 0.2s; }
+.unhas__closes :checked + img { box-shadow: 0 0 0 3px var(--rosa), 0 0 0 5.5px var(--vermelho); }
+.unhas__closes :checked ~ span { color: var(--vermelho); }
+.unhas__closes :focus-visible + img { outline: 3px solid var(--vermelho-escuro); outline-offset: 7px; }
+.unhas__escolhida p:first-child { color: var(--vermelho); font-family: var(--fonte-titulo); font-size: clamp(30px, 8.6vw, 38px); font-weight: 600; line-height: 1.1; letter-spacing: -0.006em; text-wrap: balance; }
+.unhas__escolhida p + p { margin-top: 2px; }
+
+/* Fila de cores: no celular rola de lado até a borda da tela; no computador cabe inteira. */
+.cores-da-unha legend { margin-bottom: 8px; color: var(--vermelho); font-size: 16px; font-weight: 700; line-height: 1.3; }
+.cores-da-unha__fila { position: relative; display: flex; gap: 14px; margin: -11px calc(-1 * var(--margem)); padding: 11px var(--margem); overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
+.cores-da-unha label { position: relative; flex: none; width: 68px; cursor: pointer; }
+.cores-da-unha img { width: 100%; height: auto; border-radius: 50%; box-shadow: 0 0 0 0 var(--cerca, var(--rosa)), 0 0 0 0 var(--vermelho); transition: box-shadow 0.2s; }
+.cores-da-unha :checked + img { box-shadow: 0 0 0 3px var(--cerca, var(--rosa)), 0 0 0 5.5px var(--vermelho); }
+.cores-da-unha :focus-visible + img { outline: 3px solid var(--vermelho-escuro); outline-offset: 6px; }
+
+.unhas__cuidado { display: flex; align-items: center; gap: 18px; padding-bottom: clamp(56px, 7vw, 112px); }
+.unhas__cuidado img { flex: none; width: 124px; height: auto; border-radius: 9px; }
+.unhas__cuidado p { max-width: 15em; color: var(--vermelho); font-size: 18px; font-weight: 600; line-height: 1.35; }
+
+@media (min-width: 680px) {
+  .unhas__quadro { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; }
+  .unhas__quadro .unhas__chamada { grid-column: 1 / -1; }
+  .unhas__fotos { align-self: start; aspect-ratio: 4 / 5; }
+  .cores-da-unha__fila { margin-inline: -11px; padding-inline: 11px; }
+  .unhas__escolha { gap: 22px; }
+}
+/* Computador: a foto encosta na borda direita da tela e o texto fica à esquerda. */
+@media (min-width: 960px) {
+  .unhas__quadro { grid-template-columns: minmax(0, clamp(380px, 36vw, 520px)); align-content: center; min-height: min(42vw, 660px); }
+  .unhas__fotos { position: absolute; inset: 0 0 0 auto; width: min(47vw, 960px); aspect-ratio: auto; border-radius: 0; }
+  .unhas__escolher { padding-block: clamp(48px, 5vw, 80px); }
+  .unhas__closes { gap: 16px; }
+  .unhas .cores-da-unha__fila { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+  .unhas .cores-da-unha label { width: auto; }
+  .unhas__cuidado { padding-top: clamp(40px, 4vw, 64px); }
+}

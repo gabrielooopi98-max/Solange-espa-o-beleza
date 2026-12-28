@@ -1,0 +1,58 @@
+/* Uma área por vez: a aba troca a foto grande e a lista. Celular: abas, foto e lista. Computador: foto à esquerda, o resto à direita. */
+.precos { padding-block: clamp(56px, 7vw, 112px); background: var(--rosa-claro); }
+.precos .titulo { line-height: 1.04; }
+.precos__quadro { display: grid; grid-template-columns: minmax(0, 1fr); }
+.precos__chamada { display: grid; gap: 12px; }
+.precos__chamada p { font-size: 18px; }
+
+.precos__abas { display: flex; justify-content: space-between; margin-top: 22px; border-bottom: 1px solid var(--filete); }
+.precos__abas button { position: relative; padding: 14px 0 13px; color: var(--tinta-suave); font-family: var(--fonte-titulo); font-size: clamp(19px, 6.1vw, 28px); line-height: 1.1; letter-spacing: -0.006em; transition: color 0.2s; }
+.precos__abas button::after { content: ''; position: absolute; inset: auto 0 -2px; height: 3px; border-radius: 3px 1px; background: var(--vermelho); scale: 0 1; transform-origin: 0 50%; transition: scale 0.35s var(--suave); }
+.precos__abas [aria-selected='true'] { color: var(--vermelho); }
+.precos__abas [aria-selected='true']::after { scale: 1; }
+
+.precos__fotos { display: grid; overflow: hidden; aspect-ratio: 1; margin-top: 22px; border-radius: 34px 8px; background: var(--rosa); }
+.precos__fotos img { grid-area: 1 / 1; width: 100%; height: 100%; min-height: 0; object-fit: cover; opacity: 0; visibility: hidden; transition: opacity 0.45s, visibility 0s 0.45s; }
+.precos__fotos .visivel { z-index: 1; opacity: 1; visibility: visible; transition: opacity 0.45s; }
+
+.precos__a-partir { margin: 18px 48px 6px 0; color: var(--tinta-suave); font-size: 15px; line-height: 1.3; text-align: right; }
+.precos li { border-top: 1px solid var(--filete); }
+.precos li:last-child { border-bottom: 1px solid var(--filete); }
+.precos li button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding-block: 9px; color: var(--vermelho); font-size: 18px; font-weight: 600; line-height: 1.25; text-align: left; }
+.precos li button > span:first-child { flex: 1; }
+/* a mesma plaquinha em pétala do botão das fotos de cabelo */
+.precos li svg { flex: none; box-sizing: content-box; padding: 9px; border-radius: 12px 4px; background: #fff; color: var(--vermelho); transition: border-radius 0.35s var(--suave), background-color 0.25s, color 0.25s; }
+.precos li button:active svg { border-radius: 4px 12px; background: var(--vermelho); color: #fff; }
+
+.precos__fim { display: grid; justify-items: start; gap: 16px; margin-top: 26px; color: var(--vermelho); }
+.precos__fim p { max-width: 26em; color: var(--tinta-suave); font-size: 16px; line-height: 1.45; }
+
+@media (hover: hover) {
+  .precos__abas button:hover { color: var(--vermelho); }
+  .precos li button:hover svg { border-radius: 4px 12px; background: var(--vermelho); color: #fff; }
+}
+@media (max-width: 599px) {
+  .precos__fim .botao { width: 100%; }
+}
+@media (min-width: 600px) {
+  .precos__abas { justify-content: start; gap: clamp(28px, 4vw, 40px); }
+  .precos__fotos { aspect-ratio: 4 / 3; }
+}
+@media (min-width: 700px) {
+  .precos__quadro { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: clamp(36px, 5.6vw, 88px); }
+  .precos__quadro > * { grid-column: 2; }
+  /* a lista do cabelo é mais alta que a foto: a foto fica parada ao lado enquanto a lista passa */
+  .precos__fotos { grid-area: 1 / 1 / 4 / 2; position: sticky; top: calc(var(--altura-cabecalho) + 24px); align-self: start; aspect-ratio: 3 / 4; margin-top: 0; border-radius: clamp(44px, 4.6vw, 64px) 12px; }
+  .precos__abas { margin-top: 30px; }
+}
+@media (min-width: 900px) {
+  .precos__fim { grid-template-columns: 1fr auto; align-items: center; gap: 32px; margin-top: 32px; }
+}
+/* Cabelo tem dez linhas: em duas colunas a seção cabe inteira na tela. As outras áreas usam a largura toda e guardam a mesma altura */
+@media (min-width: 1100px) {
+  .precos__area ul { display: grid; grid-template-rows: repeat(5, 62px); }
+  .precos__area--cabelo ul { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; column-gap: clamp(28px, 3.2vw, 48px); }
+  .precos__area li { display: grid; border-top: 0; border-bottom: 1px solid var(--filete); }
+  .precos__area li button { font-size: 17.5px; }
+  .precos__a-partir { margin-top: 14px; }
+}

@@ -1,0 +1,49 @@
+/* Todo o movimento do site mora aqui, e só existe para quem não pediu menos movimento. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes subir { from { opacity: 0; translate: 0 18px; } }
+  @keyframes aparecer { from { opacity: 0; } }
+
+  /* banner: a mecha sai do cabelo, chega no "S" e o nome é escrito letra por letra. tudo em menos de 2 segundos, uma vez só */
+  @keyframes mecha-atravessa { from { clip-path: inset(-30% -5% -30% 105%); } to { clip-path: inset(-30% -5% -30% -5%); } }
+  @keyframes mecha-desce { from { clip-path: inset(-80% -5% 180% -5%); } to { clip-path: inset(-80% -5% 95% -5%); } }
+  @keyframes escrever { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
+  .banner__salao { animation: aparecer 1s backwards; }
+  .banner__foto { animation: aparecer 0.6s backwards; }
+  .mecha--computador { animation: mecha-atravessa 0.55s cubic-bezier(0.6, 0, 0.8, 0.7) 0.2s backwards; }
+  .mecha--celular { animation: mecha-desce 0.45s cubic-bezier(0.6, 0, 0.8, 0.7) 0.3s backwards; }
+  .letreiro__caneta { stroke-dasharray: 1 2; animation: escrever 0.4s cubic-bezier(0.3, 0.3, 0.7, 0.9) 0.72s backwards; }
+  .letreiro__caneta + .letreiro__caneta { animation: escrever 0.76s cubic-bezier(0.3, 0.1, 0.4, 1) 1.08s backwards; }
+  .letreiro__pronto { animation: aparecer 0.01s 1.86s backwards; }
+  .letreiro__assinatura { animation: aparecer 0.5s 1.35s backwards; }
+  .banner p { animation: subir 0.7s var(--suave) 0.5s backwards; }
+  .banner__acoes { animation: subir 0.7s var(--suave) 0.62s backwards; }
+
+  /* tela de agendar: ela sobe um pouco ao abrir, e cada passo entra no lugar do outro */
+  .agendamento[open] { animation: subir 0.35s var(--suave); }
+  .agendamento__passo { animation: subir 0.35s var(--suave); }
+  :is(.area__aberta, .horarios) { animation: aparecer 0.3s; }
+
+  .revelar-ativo [data-revelar] { opacity: 0; translate: 0 20px; transition: opacity 0.6s var(--suave), translate 0.7s var(--suave); }
+  .revelar-ativo [data-revelar].revelado { opacity: 1; translate: none; }
+
+  /* fileira de sobrancelhas: cada foto se abre da linha do olho para fora; no computador, uma depois da outra */
+  .revelar-ativo .sobrancelha__olhares li { translate: none; }
+  .revelar-ativo .sobrancelha__olhares img { clip-path: inset(0); transition: clip-path 0.9s var(--suave), opacity 0.3s; }
+  .revelar-ativo .sobrancelha__olhares li:not(.revelado) img { clip-path: inset(56% 0 44%); }
+  @media (min-width: 600px) {
+    .revelar-ativo .sobrancelha__olhares li:nth-child(2) img { transition-delay: 0.08s, 0s; }
+    .revelar-ativo .sobrancelha__olhares li:nth-child(3) img { transition-delay: 0.16s, 0s; }
+    .revelar-ativo .sobrancelha__olhares li:nth-child(4) img { transition-delay: 0.24s, 0s; }
+    .revelar-ativo .sobrancelha__olhares li:nth-child(5) img { transition-delay: 0.32s, 0s; }
+  }
+
+  /* serviços de cabelo: o quadro aparece e a pessoa sobe por trás da borda de baixo */
+  .servico:nth-child(even) { transition-delay: 0.08s; }
+  .revelar-ativo .servico img { transition: scale 0.5s var(--suave), translate 0.9s var(--suave); }
+  .revelar-ativo .servico:not(.revelado) img { translate: 0 12%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+}
+@media print { .revelar-ativo [data-revelar] { opacity: 1; translate: none; } }

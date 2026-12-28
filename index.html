@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>%TITULO%</title>
+    <meta name="description" content="%DESCRICAO%" />
+    <meta name="theme-color" content="#c4102f" />
+    <!-- fora do Google até a casa aprovar o site: tirar esta linha quando ele for oficial -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="preload" as="image" href="./fotos/banner/cabelo-celular.webp" fetchpriority="high" media="(max-width: 899px)" />
+    <link rel="preload" as="image" href="./fotos/banner/cabelo.webp" fetchpriority="high" media="(min-width: 900px)" />
+    <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource/gloock/files/gloock-latin-400-normal.woff2" crossorigin />
+    <!-- sem JavaScript as abas não trocam: mostra todas as listas de preço -->
+    <noscript><style>.precos [hidden] { display: block; }</style></noscript>
+    <link rel="stylesheet" href="/src/estilos/estilos.css" />
+    <link rel="icon" type="image/png" href="./icone.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="%TITULO%" />
+    <meta property="og:description" content="%DESCRICAO%" />
+    <script type="application/ld+json">%DADOS%</script>
+  </head>
+  <body>
+    %PAGINA%
+    <noscript>Ative o JavaScript para agendar, ou chame no WhatsApp: %WHATSAPP%.</noscript>
+    <script type="module" src="/src/principal.js"></script>
+  </body>
+</html>

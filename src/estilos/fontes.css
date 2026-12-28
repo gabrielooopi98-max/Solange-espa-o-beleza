@@ -1,0 +1,6 @@
+/* Letras do site: Gloock nos títulos, DM Sans nos textos (as duas livres para uso comercial, licença OFL).
+   size-adjust acerta a largura de cada uma ao desenho das seções. A Gloock só tem um peso: a faixa 100 900
+   evita que o navegador engrosse a letra por conta própria. A parte latin-ext só é baixada se aparecer uma letra dela. */
+@font-face { font-family: 'Gloock'; src: url('@fontsource/gloock/files/gloock-latin-400-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; size-adjust: 87%; }
+@font-face { font-family: 'DM Sans'; src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; size-adjust: 104%; }
+@font-face { font-family: 'DM Sans'; src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; size-adjust: 104%; unicode-range: U+100-107, U+10A-11B, U+11E-123, U+126-130, U+132-133, U+136-137, U+139-148, U+14A-151, U+154-15B, U+15E-165, U+168-17E, U+192, U+218-21B; }

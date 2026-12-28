@@ -1,0 +1,7 @@
+.rodape { display: grid; justify-items: center; padding: 40px var(--margem) 28px; background: #fff; color: var(--vermelho); text-align: center; }
+.rodape__nome { display: block; width: 168px; height: auto; }
+.rodape a { margin-top: 10px; padding-block: 10px; font-weight: 600; text-underline-offset: 5px; }
+.rodape p { margin-top: 4px; color: var(--tinta-suave); font-size: 15px; line-height: 1.4; }
+/* a barra fixa fica por cima do fim da página */
+@media (max-width: 1023px) { .rodape { padding-bottom: calc(92px + env(safe-area-inset-bottom)); } }
+@media (hover: hover) { .rodape a:hover { color: var(--vermelho-escuro); } }

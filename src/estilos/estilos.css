@@ -1,0 +1,15 @@
+/* Um arquivo por parte do site. A ordem conta: letras, cores e base primeiro; o movimento por último. */
+@import './fontes.css';
+@import './cores.css';
+@import './base.css';
+@import './cabecalho.css';
+@import './banner.css';
+@import './cabelo.css';
+@import './unhas.css';
+@import './precos.css';
+@import './sobrancelha.css';
+@import './onde-fica.css';
+@import './rodape.css';
+@import './barra-celular.css';
+@import './agendamento.css';
+@import './movimento.css';
